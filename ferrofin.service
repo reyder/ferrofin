@@ -1,0 +1,34 @@
+[Unit]
+Description=Ferrofin media server
+Documentation=https://github.com/mangoleaf/ferrofin
+Wants=network-online.target
+After=network-online.target remote-fs.target
+RequiresMountsFor=/var/lib/ferrofin
+
+[Service]
+Type=simple
+User=ferrofin
+Group=ferrofin
+StateDirectory=ferrofin
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/ferrofin
+ExecStartPre=/usr/bin/test -x /usr/lib/jellyfin-ffmpeg/ffmpeg
+ExecStartPre=/usr/bin/test -x /usr/lib/jellyfin-ffmpeg/ffprobe
+Environment=FERROFIN_FFMPEG_PATH=/usr/lib/jellyfin-ffmpeg/ffmpeg
+Environment=FERROFIN_FFPROBE_PATH=/usr/lib/jellyfin-ffmpeg/ffprobe
+ExecStart=/usr/bin/ferrofin-server --config /etc/ferrofin/config.toml --data-dir /var/lib/ferrofin
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
