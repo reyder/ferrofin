@@ -3,6 +3,9 @@
 This repository packages [Ferrofin](https://github.com/mangoleaf/ferrofin), a Rust
 media server compatible with the Jellyfin API.
 
+The package provides `jellyfin-server` and conflicts with the upstream
+`jellyfin-server` package. Do not install both servers together.
+
 ## Build and install
 
 Build the package with `makepkg -si`. The package builds Ferrofin from the

@@ -1,7 +1,7 @@
 # Maintainer: Reyder
 pkgname=ferrofin
 pkgver=1.5.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Rust implementation of the Jellyfin media server'
 # jellyfin-ffmpeg is currently available only for x86_64.
 arch=('x86_64')
@@ -9,6 +9,8 @@ url='https://github.com/mangoleaf/ferrofin'
 license=('GPL-3.0-only')
 depends=('gcc-libs' 'glibc' 'jellyfin-ffmpeg')
 makedepends=('cargo' 'cmake' 'perl' 'pkgconf' 'rust')
+provides=('jellyfin-server')
+conflicts=('jellyfin-server')
 optdepends=(
   '7zip: RAR comic archive covers'
   'jellyfin-web: serve the Jellyfin Web client (configure web_dir in config.toml)'
