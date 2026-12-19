@@ -1,7 +1,7 @@
 pkgbase = ferrofin-server
 	pkgdesc = Rust implementation of the Jellyfin media server
 	pkgver = 1.6.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/mangoleaf/ferrofin
 	arch = x86_64
 	license = GPL-3.0-only
@@ -12,7 +12,7 @@ pkgbase = ferrofin-server
 	depends = glibc
 	depends = jellyfin-ffmpeg
 	depends = jellyfin-web
-	makedepends = cargo>=1.100.1
+	makedepends = cargo
 	makedepends = cmake
 	makedepends = nasm
 	makedepends = perl

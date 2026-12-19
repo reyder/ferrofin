@@ -2,7 +2,7 @@
 pkgname=ferrofin-server
 _upstream=ferrofin
 pkgver=1.6.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Rust implementation of the Jellyfin media server'
 # jellyfin-ffmpeg is currently available only for x86_64.
 arch=('x86_64')
@@ -10,7 +10,7 @@ url='https://github.com/mangoleaf/ferrofin'
 license=('GPL-3.0-only' 'BSD-3-Clause' 'IJG')
 options=('!lto')
 depends=('gcc-libs' 'glibc' 'jellyfin-ffmpeg' 'jellyfin-web')
-makedepends=('cargo>=1.100.1' 'cmake' 'nasm' 'perl' 'pkgconf' 'rust>=1.100.1')
+makedepends=('cargo' 'cmake' 'nasm' 'perl' 'pkgconf' 'rust>=1.100.1')
 provides=('jellyfin-server' 'ferrofin')
 conflicts=('jellyfin-server' 'ferrofin')
 replaces=('ferrofin')
