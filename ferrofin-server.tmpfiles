@@ -1,0 +1,3 @@
+d /var/lib/ferrofin 0750 ferrofin ferrofin -
+L /var/lib/ferrofin/web - - - - /usr/share/jellyfin/web
+z /etc/ferrofin/config.toml 0640 root ferrofin -

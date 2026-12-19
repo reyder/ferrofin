@@ -3,8 +3,9 @@
 This repository packages [Ferrofin](https://github.com/mangoleaf/ferrofin), a Rust
 media server compatible with the Jellyfin API.
 
-The package provides `jellyfin-server` and conflicts with the upstream
-`jellyfin-server` package. Do not install both servers together.
+The `ferrofin-server` package provides `jellyfin-server` and replaces the
+previously named `ferrofin` package. It conflicts with upstream
+`jellyfin-server`; do not install both servers together.
 
 ## Build and install
 
@@ -15,7 +16,7 @@ configuration file.
 After installation, start the service when ready:
 
 ```sh
-sudo systemctl enable --now ferrofin
+sudo systemctl enable --now ferrofin-server
 ```
 
 By default, the service listens only on `127.0.0.1:8096`. Open
@@ -30,12 +31,11 @@ device and install the appropriate video driver.
 
 ## Runtime components
 
-- `jellyfin-ffmpeg` is a required dependency for media probing and transcoding.
+- `jellyfin-ffmpeg` is required for media probing and transcoding.
   The systemd service uses its `/usr/lib/jellyfin-ffmpeg/` binaries explicitly.
+- `jellyfin-web` is required and served from `/usr/share/jellyfin/web` through
+  `/var/lib/ferrofin/web`, which is created by the package's tmpfiles rule.
 - `7zip` is optional and enables reading RAR comic archives.
-- A Jellyfin Web client is optional. Set its built directory as `web_dir` in
-  `/etc/ferrofin/config.toml` to serve the dashboard. Without it, the server
-  API remains available, but `/web` is not provided.
 
 The service is installed but not enabled automatically. See upstream
 [`docs/CONFIG.md`](https://github.com/mangoleaf/ferrofin/blob/main/docs/CONFIG.md)
