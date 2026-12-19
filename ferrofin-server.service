@@ -14,9 +14,11 @@ StateDirectoryMode=0750
 WorkingDirectory=/var/lib/ferrofin
 ExecStartPre=/usr/bin/test -x /usr/lib/jellyfin-ffmpeg/ffmpeg
 ExecStartPre=/usr/bin/test -x /usr/lib/jellyfin-ffmpeg/ffprobe
+ExecStartPre=/usr/bin/test -r /usr/share/jellyfin/web/index.html
 Environment=FERROFIN_FFMPEG_PATH=/usr/lib/jellyfin-ffmpeg/ffmpeg
 Environment=FERROFIN_FFPROBE_PATH=/usr/lib/jellyfin-ffmpeg/ffprobe
 ExecStart=/usr/bin/ferrofin-server --config /etc/ferrofin/config.toml --data-dir /var/lib/ferrofin
+SupplementaryGroups=render
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=45
